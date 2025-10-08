@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "families": {
+    "arithmetic": [
+      {
+        "name": "mul-distributes-over-add",
+        "pattern": [
+          "mul",
+          [
+            "add",
+            "X",
+            "Y"
+          ],
+          "K"
+        ],
+        "rewrite": [
+          "add",
+          [
+            "mul",
+            "X",
+            "K"
+          ],
+          [
+            "mul",
+            "Y",
+            "K"
+          ]
+        ]
+      },
+      {
+        "name": "add-comm",
+        "pattern": [
+          "add",
+          "X",
+          "Y"
+        ],
+        "rewrite": [
+          "add",
+          "Y",
+          "X"
+        ]
+      },
+      {
+        "name": "mul-comm",
+        "pattern": [
+          "mul",
+          "X",
+          "Y"
+        ],
+        "rewrite": [
+          "mul",
+          "Y",
+          "X"
+        ]
+      },
+      {
+        "name": "add-zero",
+        "pattern": [
+          "add",
+          "X",
+          0
+        ],
+        "rewrite": "X"
+      },
+      {
+        "name": "mul-one",
+        "pattern": [
+          "mul",
+          "X",
+          1
+        ],
+        "rewrite": "X"
+      }
+    ]
+  }
+}

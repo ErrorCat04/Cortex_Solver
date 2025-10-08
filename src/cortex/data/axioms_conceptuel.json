@@ -1,0 +1,128 @@
+{
+"version": 2,
+"families": {
+"arithmetic": [
+{ "name": "add-comm-canon", "pattern": ["add", "X", "Y"], "rewrite": ["add", "Y", "X"], "when": "cmp(X,Y) > 0" },
+{ "name": "add-assoc-right", "pattern": ["add", ["add", "X", "Y"], "Z"], "rewrite": ["add", "X", ["add", "Y", "Z"]] },
+{ "name": "add-zero-right", "pattern": ["add", "X", 0], "rewrite": "X" },
+{ "name": "add-zero-left", "pattern": ["add", 0, "X"], "rewrite": "X" },
+{ "name": "add-neg-cancel-right", "pattern": ["add", "X", ["neg", "X"]], "rewrite": 0 },
+{ "name": "add-neg-cancel-left", "pattern": ["add", ["neg", "X"], "X"], "rewrite": 0 },
+{ "name": "double-to-mul2", "pattern": ["add", "X", "X"], "rewrite": ["mul", 2, "X"] },
+
+  { "name": "sub-as-add-neg", "pattern": ["sub", "X", "Y"], "rewrite": ["add", "X", ["neg", "Y"]] },
+  { "name": "neg-neg", "pattern": ["neg", ["neg", "X"]], "rewrite": "X" },
+  { "name": "neg-dist-add", "pattern": ["neg", ["add", "X", "Y"]], "rewrite": ["add", ["neg", "X"], ["neg", "Y"]] },
+
+  { "name": "mul-comm-canon", "pattern": ["mul", "X", "Y"], "rewrite": ["mul", "Y", "X"], "when": "cmp(X,Y) > 0" },
+  { "name": "mul-assoc-right", "pattern": ["mul", ["mul", "X", "Y"], "Z"], "rewrite": ["mul", "X", ["mul", "Y", "Z"]] },
+  { "name": "mul-one-right", "pattern": ["mul", "X", 1], "rewrite": "X" },
+  { "name": "mul-one-left", "pattern": ["mul", 1, "X"], "rewrite": "X" },
+  { "name": "mul-zero-right", "pattern": ["mul", "X", 0], "rewrite": 0 },
+  { "name": "mul-zero-left", "pattern": ["mul", 0, "X"], "rewrite": 0 },
+
+  { "name": "mul-distributes-over-add-right", "pattern": ["mul", ["add", "X", "Y"], "K"], "rewrite": ["add", ["mul", "X", "K"], ["mul", "Y", "K"]] },
+  { "name": "mul-distributes-over-add-left", "pattern": ["mul", "K", ["add", "X", "Y"]], "rewrite": ["add", ["mul", "K", "X"], ["mul", "K", "Y"]] },
+
+  { "name": "pow-zero", "pattern": ["pow", "X", 0], "rewrite": 1, "when": "X != 0" },
+  { "name": "pow-one", "pattern": ["pow", "X", 1], "rewrite": "X" },
+  { "name": "one-pow-any", "pattern": ["pow", 1, "N"], "rewrite": 1 },
+  { "name": "zero-pow-pos", "pattern": ["pow", 0, "N"], "rewrite": 0, "when": "is_pos(N)" },
+
+  { "name": "pow-mul-to-pow-add", "pattern": ["mul", ["pow", "X", "A"], ["pow", "X", "B"]], "rewrite": ["pow", "X", ["add", "A", "B"]] },
+  { "name": "pow-pow-to-pow-mul", "pattern": ["pow", ["pow", "X", "A"], "B"], "rewrite": ["pow", "X", ["mul", "A", "B"]] },
+
+  { "name": "dist-neg-over-mul-left", "pattern": ["mul", ["neg", "X"], "Y"], "rewrite": ["neg", ["mul", "X", "Y"]] },
+  { "name": "dist-neg-over-mul-right", "pattern": ["mul", "X", ["neg", "Y"]], "rewrite": ["neg", ["mul", "X", "Y"]] },
+
+  { "name": "frac-cancel-common", "pattern": ["div", ["mul", "X", "K"], ["mul", "Y", "K"]], "rewrite": ["div", "X", "Y"], "when": "K != 0" },
+  { "name": "div-by-one", "pattern": ["div", "X", 1], "rewrite": "X" },
+  { "name": "div-zero", "pattern": ["div", 0, "X"], "rewrite": 0, "when": "X != 0" },
+
+  { "name": "distribute-sub-right", "pattern": ["mul", ["sub", "X", "Y"], "K"], "rewrite": ["sub", ["mul", "X", "K"], ["mul", "Y", "K"]] },
+  { "name": "distribute-sub-left", "pattern": ["mul", "K", ["sub", "X", "Y"]], "rewrite": ["sub", ["mul", "K", "X"], ["mul", "K", "Y"]] }
+],
+
+"algebra_canonicalization": [
+  { "name": "sort-add-pair", "pattern": ["add", "X", "Y"], "rewrite": ["add", "Y", "X"], "when": "cmp(X,Y) > 0" },
+  { "name": "sort-mul-pair", "pattern": ["mul", "X", "Y"], "rewrite": ["mul", "Y", "X"], "when": "cmp(X,Y) > 0" },
+  { "name": "flatten-add-left", "pattern": ["add", ["add", "X", "Y"], "Z"], "rewrite": ["add", "X", ["add", "Y", "Z"]] },
+  { "name": "flatten-mul-left", "pattern": ["mul", ["mul", "X", "Y"], "Z"], "rewrite": ["mul", "X", ["mul", "Y", "Z"]] }
+],
+
+"booleans": [
+  { "name": "and-comm-canon", "pattern": ["and", "P", "Q"], "rewrite": ["and", "Q", "P"], "when": "cmp(P,Q) > 0" },
+  { "name": "and-assoc-right", "pattern": ["and", ["and", "P", "Q"], "R"], "rewrite": ["and", "P", ["and", "Q", "R"]] },
+  { "name": "and-idemp", "pattern": ["and", "P", "P"], "rewrite": "P" },
+  { "name": "and-true-right", "pattern": ["and", "P", true], "rewrite": "P" },
+  { "name": "and-true-left", "pattern": ["and", true, "P"], "rewrite": "P" },
+  { "name": "and-false-right", "pattern": ["and", "P", false], "rewrite": false },
+  { "name": "and-false-left", "pattern": ["and", false, "P"], "rewrite": false },
+
+  { "name": "or-comm-canon", "pattern": ["or", "P", "Q"], "rewrite": ["or", "Q", "P"], "when": "cmp(P,Q) > 0" },
+  { "name": "or-assoc-right", "pattern": ["or", ["or", "P", "Q"], "R"], "rewrite": ["or", "P", ["or", "Q", "R"]] },
+  { "name": "or-idemp", "pattern": ["or", "P", "P"], "rewrite": "P" },
+  { "name": "or-true-right", "pattern": ["or", "P", true], "rewrite": true },
+  { "name": "or-true-left", "pattern": ["or", true, "P"], "rewrite": true },
+  { "name": "or-false-right", "pattern": ["or", "P", false], "rewrite": "P" },
+  { "name": "or-false-left", "pattern": ["or", false, "P"], "rewrite": "P" },
+
+  { "name": "not-not", "pattern": ["not", ["not", "P"]], "rewrite": "P" },
+  { "name": "de-morgan-and", "pattern": ["not", ["and", "P", "Q"]], "rewrite": ["or", ["not", "P"], ["not", "Q"]] },
+  { "name": "de-morgan-or", "pattern": ["not", ["or", "P", "Q"]], "rewrite": ["and", ["not", "P"], ["not", "Q"]] },
+  { "name": "imp-as-or", "pattern": ["implies", "P", "Q"], "rewrite": ["or", ["not", "P"], "Q"] },
+  { "name": "xor-as-neq", "pattern": ["xor", "P", "Q"], "rewrite": ["and", ["or", "P", "Q"], ["not", ["and", "P", "Q"]]] }
+],
+
+"sets": [
+  { "name": "union-comm-canon", "pattern": ["union", "A", "B"], "rewrite": ["union", "B", "A"], "when": "cmp(A,B) > 0" },
+  { "name": "union-assoc-right", "pattern": ["union", ["union", "A", "B"], "C"], "rewrite": ["union", "A", ["union", "B", "C"]] },
+  { "name": "union-idemp", "pattern": ["union", "A", "A"], "rewrite": "A" },
+  { "name": "union-empty-right", "pattern": ["union", "A", ["empty"]], "rewrite": "A" },
+  { "name": "union-empty-left", "pattern": ["union", ["empty"], "A"], "rewrite": "A" },
+
+  { "name": "inter-comm-canon", "pattern": ["inter", "A", "B"], "rewrite": ["inter", "B", "A"], "when": "cmp(A,B) > 0" },
+  { "name": "inter-assoc-right", "pattern": ["inter", ["inter", "A", "B"], "C"], "rewrite": ["inter", "A", ["inter", "B", "C"]] },
+  { "name": "inter-idemp", "pattern": ["inter", "A", "A"], "rewrite": "A" },
+  { "name": "inter-empty-right", "pattern": ["inter", "A", ["empty"]], "rewrite": ["empty"] },
+  { "name": "inter-empty-left", "pattern": ["inter", ["empty"], "A"], "rewrite": ["empty"] },
+
+  { "name": "diff-empty-right", "pattern": ["diff", "A", ["empty"]], "rewrite": "A" },
+  { "name": "diff-self", "pattern": ["diff", "A", "A"], "rewrite": ["empty"] },
+
+  { "name": "distr-inter-over-union", "pattern": ["inter", "A", ["union", "B", "C"]], "rewrite": ["union", ["inter", "A", "B"], ["inter", "A", "C"]] },
+  { "name": "distr-union-over-inter", "pattern": ["union", "A", ["inter", "B", "C"]], "rewrite": ["inter", ["union", "A", "B"], ["union", "A", "C"]] },
+
+  { "name": "subset-reflexive", "pattern": ["subseteq", "A", "A"], "rewrite": true },
+  { "name": "subset-empty", "pattern": ["subseteq", ["empty"], "A"], "rewrite": true },
+  { "name": "empty-subset", "pattern": ["subseteq", "A", ["empty"]], "rewrite": ["eq", "A", ["empty"]] },
+
+  { "name": "member-union", "pattern": ["in", "x", ["union", "A", "B"]], "rewrite": ["or", ["in", "x", "A"], ["in", "x", "B"]] },
+  { "name": "member-inter", "pattern": ["in", "x", ["inter", "A", "B"]], "rewrite": ["and", ["in", "x", "A"], ["in", "x", "B"]] },
+  { "name": "member-diff", "pattern": ["in", "x", ["diff", "A", "B"]], "rewrite": ["and", ["in", "x", "A"], ["not", ["in", "x", "B"]]] }
+],
+
+"simplification_numeric": [
+  { "name": "add-const-fold", "pattern": ["add", "M", "N"], "rewrite": ["const", ["+", "M", "N"]], "when": "is_const(M) && is_const(N)" },
+  { "name": "mul-const-fold", "pattern": ["mul", "M", "N"], "rewrite": ["const", ["*", "M", "N"]], "when": "is_const(M) && is_const(N)" },
+  { "name": "pow-const-fold", "pattern": ["pow", "M", "N"], "rewrite": ["const", ["pow", "M", "N"]], "when": "is_const(M) && is_const(N)" },
+  { "name": "neg-const-fold", "pattern": ["neg", "M"], "rewrite": ["const", ["neg", "M"]], "when": "is_const(M)" },
+  { "name": "div-const-fold", "pattern": ["div", "M", "N"], "rewrite": ["const", ["/", "M", "N"]], "when": "is_const(M) && is_const(N) && N != 0" }
+],
+
+"logic_equalities": [
+  { "name": "eq-refl", "pattern": ["eq", "X", "X"], "rewrite": true },
+  { "name": "neq-sym", "pattern": ["neq", "X", "Y"], "rewrite": ["neq", "Y", "X"] },
+  { "name": "eq-sym", "pattern": ["eq", "X", "Y"], "rewrite": ["eq", "Y", "X"] },
+  { "name": "eq-trans", "pattern": ["and", ["eq", "X", "Y"], ["eq", "Y", "Z"]], "rewrite": ["eq", "X", "Z"] }
+],
+
+"calc_lists_optional": [
+  { "name": "list-append-assoc", "pattern": ["append", ["append", "A", "B"], "C"], "rewrite": ["append", "A", ["append", "B", "C"]] },
+  { "name": "map-over-append", "pattern": ["map", "F", ["append", "A", "B"]], "rewrite": ["append", ["map", "F", "A"], ["map", "F", "B"]] },
+  { "name": "filter-over-append", "pattern": ["filter", "P", ["append", "A", "B"]], "rewrite": ["append", ["filter", "P", "A"], ["filter", "P", "B"]] }
+]
+
+
+}
+}
